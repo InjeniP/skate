@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script>/*pre-paint-theme*/try{var _s=JSON.parse(localStorage.getItem("skatearchive.v1")||"null");var _t=(_s&&_s.settings&&_s.settings.theme)||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=_t;document.documentElement.style.background=_t==="dark"?"#211D20":"#F6F0ED";}catch(e){}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Skate Journal</title>
+  <meta name="description" content="Create your personal Skate Journal account to organize tutorials, plan sessions, and record your skating journey." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Outfit:wght@300..700&family=Caveat:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body class="auth-page" data-auth-mode="signup">
+  <a class="skip-link" href="#authMain">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="auth-bg" aria-hidden="true"></div>
+
+  <header class="auth-topbar">
+    <a class="brand brand--top" href="index.html">
+      <span class="brand-name">Skate Journal</span>
+    </a>
+    <div class="auth-topbar-actions">
+      <a class="btn btn--ghost btn--sm" href="index.html">Back to Dashboard</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="authMain" class="auth-shell view-enter" tabindex="-1">
+    <section class="card card--paper auth-card" aria-labelledby="signupHeading">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication pages">
+        <a class="auth-tab" href="login.html">Log In</a>
+        <a class="auth-tab active" href="signup.html" aria-current="page">Create Account</a>
+      </div>
+
+      <div class="auth-header">
+        <span class="kicker">Start your journal</span>
+        <h1 id="signupHeading">Create your skater account</h1>
+        <p>Plan your session, learn new skills, go skate, and watch yourself improve.</p>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <div class="form-group">
+          <label for="regName">Skater Name *</label>
+          <input type="text" id="regName" required placeholder="e.g. Maya Lin" autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address *</label>
+          <input type="email" id="regEmail" required placeholder="skater@example.com" autocomplete="email" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regDiscipline">Discipline</label>
+            <select id="regDiscipline">
+              <option value="Figure Skating">Figure Skating</option>
+              <option value="Roller / Quad">Roller / Quad</option>
+              <option value="Inline / Freestyle">Inline / Freestyle</option>
+              <option value="Skateboarding">Skateboarding</option>
+              <option value="Aggressive Inline">Aggressive Inline</option>
+              <option value="Speed Skating">Speed Skating</option>
+              <option value="Artistic / Dance">Artistic / Dance</option>
+              <option value="Freestyle Skating">Freestyle Skating</option>
+              <option value="Recreational">Recreational</option>
+              <option value="Other / Custom">Other / Custom</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regLevel">Experience Level</label>
+            <select id="regLevel">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Competitive">Competitive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password *</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" required placeholder="Minimum 6 characters" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="regPassword" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirm">Confirm Password *</label>
+          <div class="password-wrap">
+            <input type="password" id="regConfirm" required placeholder="Repeat your password" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="regConfirm" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg" id="signupSubmitBtn" style="width:100%;">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-foot">
+        <span>Already have an account?</span>
+        <a href="login.html" style="font-weight:600;">Log in instead &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer auth-footer">
+    <span>Skate Journal — A personal skating journal. Your data lives in this browser.</span>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" hidden>&uarr;</button>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/pages/auth.js"></script>
+</body>
+</html>
